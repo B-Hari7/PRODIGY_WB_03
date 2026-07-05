@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe — Arcade Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="console">
+  <div class="scanlines"></div>
+  <div class="glow-vignette"></div>
+
+  <div class="title-bar">
+    <span class="title-lights"><i></i><i></i><i></i></span>
+    <h1>TIC · TAC · TOE</h1>
+    <span class="title-tag">v1.0 ARCADE</span>
+  </div>
+
+  <div class="cabinet">
+    <!-- BOARD PANEL -->
+    <section class="board-panel">
+      <p class="status" id="status">PLAYER X — YOUR MOVE</p>
+
+      <div class="board-wrap">
+        <svg class="grid-svg" viewBox="0 0 300 300" aria-hidden="true">
+          <line class="grid-line" x1="100" y1="6" x2="100" y2="294" />
+          <line class="grid-line" x1="200" y1="6" x2="200" y2="294" />
+          <line class="grid-line" x1="6" y1="100" x2="294" y2="100" />
+          <line class="grid-line" x1="6" y1="200" x2="294" y2="200" />
+          <line class="win-line" id="winLine" x1="0" y1="0" x2="0" y2="0" />
+        </svg>
+        <div class="board" id="board" role="grid" aria-label="Tic tac toe board">
+          <button class="cell" data-index="0" role="gridcell" aria-label="A1"></button>
+          <button class="cell" data-index="1" role="gridcell" aria-label="B1"></button>
+          <button class="cell" data-index="2" role="gridcell" aria-label="C1"></button>
+          <button class="cell" data-index="3" role="gridcell" aria-label="A2"></button>
+          <button class="cell" data-index="4" role="gridcell" aria-label="B2"></button>
+          <button class="cell" data-index="5" role="gridcell" aria-label="C2"></button>
+          <button class="cell" data-index="6" role="gridcell" aria-label="A3"></button>
+          <button class="cell" data-index="7" role="gridcell" aria-label="B3"></button>
+          <button class="cell" data-index="8" role="gridcell" aria-label="C3"></button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" id="resetRound">⟲ NEW ROUND</button>
+        <button class="btn btn-ghost" id="resetAll">RESET SCORES</button>
+      </div>
+    </section>
+
+    <!-- SIDE PANEL -->
+    <aside class="side-panel">
+      <div class="panel-block turn-block">
+        <p class="panel-label">TURN</p>
+        <div class="led-row">
+          <div class="led led-x" id="ledX"><span>X</span></div>
+          <div class="led led-o" id="ledO"><span>O</span></div>
+        </div>
+      </div>
+
+      <div class="panel-block score-block">
+        <p class="panel-label">SCORE</p>
+        <div class="lcd-row">
+          <div class="lcd">
+            <span class="lcd-label">X</span>
+            <span class="lcd-digit" id="scoreX">0</span>
+          </div>
+          <div class="lcd">
+            <span class="lcd-label">DRAW</span>
+            <span class="lcd-digit" id="scoreDraw">0</span>
+          </div>
+          <div class="lcd">
+            <span class="lcd-label">O</span>
+            <span class="lcd-digit" id="scoreO">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-block log-block">
+        <p class="panel-label">MOVE LOG</p>
+        <ol class="move-log" id="moveLog">
+          <li class="log-empty">— no moves yet —</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
